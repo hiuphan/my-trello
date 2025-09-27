@@ -1,0 +1,57 @@
+1. Overview of Implementation:
+In this part, I implemented a generalized virtual memory management system that can handle various configurations of memory. This solution is adaptable to different sizes of virtual memory, physical memory, and page/frame sizes based on the parameters passed to the program. The program accepts command-line arguments that specify the size of pages, virtual memory, physical memory, and the file containing the sequence of logical addresses. It then translates these logical addresses to physical addresses, handling page faults and applying the Least Recently Used (LRU) replacement policy when necessary.
+
+2. Key Differences from Part 1 and Part 2:
+Part 1 & 2: The first two parts of the project assumed fixed sizes for pages, virtual memory, and physical memory. The program's logic was limited to a static environment, with hardcoded values for memory sizes.
+
+Part 3: In this part, I generalized the design to accommodate any given size of virtual memory, physical memory, and page/frame size. The program can now accept different configurations dynamically through command-line arguments, allowing it to be used in a variety of scenarios.
+
+New Features Implemented:
+
+The program calculates the number of bits needed for the page number, offset, and frame number based on the input sizes.
+
+It supports dynamic memory management, including handling page faults and managing frame allocation using LRU replacement when the memory is full.
+
+The program also handles reading a sequence of logical addresses from a file, translating them to physical addresses, and writing the results to an output file.
+
+3. Details of the Implementation:
+Command-line Parameters:
+
+BytesPerPage: Specifies the size of each page/frame in bytes.
+
+SizeOfVirtualMemory: The total size of virtual memory in bytes.
+
+SizeOfPhysicalMemory: The total size of physical memory in bytes.
+
+SequenceFile: The file containing the sequence of logical addresses that need to be translated.
+
+OutputFile: The file where the translated physical addresses are written.
+
+Key Calculations:
+
+I calculated the number of bits for the offset (d), page number (p), and frame number (f) based on the page size and memory sizes.
+
+The offset mask was calculated as (1 << d) - 1 to help extract the offset from the logical address.
+
+The program dynamically allocated frames as needed, using an LRU replacement policy when the physical memory was full.
+
+Page Table Management:
+
+The page table is an array where each entry tracks whether the page is valid and its corresponding frame number.
+
+If a page is not in memory (i.e., a page fault occurs), the program allocates a frame and updates the page table. If there are no free frames, the LRU policy is used to select a page to evict and free up a frame for the new page.
+
+4. Testing and Validation:
+I tested the program by running it with various configurations of memory sizes and page sizes. The program correctly handled the translation of logical addresses to physical addresses.
+
+I verified the correctness of the translated addresses by comparing the output with expected results using the md5sum method.
+
+The number of page faults was also printed for each test, providing insight into how well the memory management system performed.
+
+5. Conclusion:
+The implementation of Part 3 significantly improves the flexibility and adaptability of the virtual memory management system. The program can now handle various memory configurations, making it suitable for different use cases. The LRU replacement policy ensures that memory is managed efficiently, and the translated physical addresses are written correctly to the output file.
+
+6. Output:
+I have successfully implemented the adaptive memory management system in Part 3. The program dynamically calculates the necessary values for d, p, and f based on the input parameters, and it manages memory using the LRU policy.
+
+I believe the implementation is correct because the logic correctly handles page faults, frame allocation, and LRU replacement. It also accurately translates logical addresses into physical addresses according to the given specifications.
